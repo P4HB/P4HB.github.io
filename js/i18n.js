@@ -9,7 +9,7 @@
 const I18N = {
   ko: {
     meta: {
-      title: "Yunje Lee | KAIST CS · AI Product Builder",
+      title: "Yunje Lee | AI Agents & Backend",
       description:
         "KAIST 전산학부에서 컴퓨터과학을 배우며 AI 기능, 웹/앱 서비스, 게임 시스템을 구현하는 Yunje Lee의 포트폴리오입니다.",
     },
@@ -33,11 +33,13 @@ const I18N = {
     },
 
     hero: {
-      eyebrow: "AI Product Builder / KAIST CS",
+      eyebrow: "KAIST CS + EE · AI Agents & Backend",
       name: "Yunje Lee",
       nameNote: "KAIST 전산학부 · AI / Web / App / Game",
+      headline: { pre: "AI 에이전트가 ", em: "스스로 답을 검증하게", post: " 만듭니다." },
+      cta: "작업 보기 →",
       tagline:
-        "아이디어를 빠르게 작동하는 제품으로 만듭니다. LLM 기반 추천, 데이터 파이프라인, 웹/앱 서비스, 게임 시스템까지 직접 설계하고 구현합니다.",
+        "모델 출력을 원본 근거, 계산된 지표, 현실의 제약과 코드로 대조합니다. Python 앱, 백엔드 API, AI 에이전트를 만듭니다.",
       badges: ["AI Product", "Full-stack", "Rapid Prototyping", "Game Systems"],
       proofs: [
         { label: "AI", body: "추천·RAG·LLM 재정렬 파이프라인" },
@@ -201,7 +203,7 @@ const I18N = {
 
   en: {
     meta: {
-      title: "Yunje Lee | KAIST CS · AI Product Builder",
+      title: "Yunje Lee | AI Agents & Backend",
       description:
         "Portfolio of Yunje Lee, a KAIST Computer Science student building AI features, web/app services, and game systems.",
     },
@@ -225,11 +227,13 @@ const I18N = {
     },
 
     hero: {
-      eyebrow: "AI Product Builder / KAIST CS",
+      eyebrow: "KAIST CS + EE · AI Agents & Backend",
       name: "Yunje Lee",
       nameNote: "KAIST CS · AI / Web / App / Game",
+      headline: { pre: "I build AI agents that ", em: "check their own answers", post: " before anyone sees them." },
+      cta: "view work →",
       tagline:
-        "I turn ideas into working products quickly. I design and build LLM-powered recommendations, data pipelines, web/app services, and game systems.",
+        "Model output gets checked against source evidence, computed metrics, and real-world constraints — in code. I build Python applications, backend APIs, and AI agents.",
       badges: ["AI Product", "Full-stack", "Rapid Prototyping", "Game Systems"],
       proofs: [
         { label: "AI", body: "Recommendation, RAG, and LLM reranking pipelines" },

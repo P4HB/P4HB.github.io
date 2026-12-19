@@ -1,6 +1,10 @@
 (function () {
   "use strict";
 
+  var LANG = "en";
+  try {
+    if (localStorage.getItem("p4hb-lang") === "ko") LANG = "ko";
+  } catch (e) {}
   var PROFILE_URL = "https://github.com/P4HB";
   var ICON_EXTERNAL =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h11v11"/><path d="M19 5 5 19"/></svg>';
@@ -177,22 +181,48 @@
 
   function renderActions(project) {
     var actions = qs("[data-detail-actions]");
-    var githubUrl = (project.links && project.links.github) || PROFILE_URL;
-    actions.innerHTML =
-      '<a class="contact-link" href="' +
-      escapeHtml(githubUrl) +
-      '" target="_blank" rel="noopener noreferrer"><span class="contact-icon">' +
-      ICON_EXTERNAL +
-      '</span><span>GitHub 보기</span></a>';
+    var links = project.links || {};
+    var ko = LANG === "ko";
+    var items = [];
+    if (links.site) items.push([links.site, ko ? "서비스 사이트" : "Website"]);
+    if (links.appstore) items.push([links.appstore, "App Store"]);
+    if (links.github) items.push([links.github, "GitHub"]);
+    if (links.notion) items.push([links.notion, "Notion"]);
+    if (!items.length) items.push([PROFILE_URL, "GitHub"]);
+    actions.innerHTML = items
+      .map(function (it) {
+        return (
+          '<a class="contact-link" href="' +
+          escapeHtml(it[0]) +
+          '" target="_blank" rel="noopener noreferrer"><span class="contact-icon">' +
+          ICON_EXTERNAL +
+          "</span><span>" +
+          escapeHtml(it[1]) +
+          "</span></a>"
+        );
+      })
+      .join("");
+  }
 
-    if (project.links && project.links.notion) {
-      actions.innerHTML +=
-        '<a class="contact-link" href="' +
-        escapeHtml(project.links.notion) +
-        '" target="_blank" rel="noopener noreferrer"><span class="contact-icon">' +
-        ICON_EXTERNAL +
-        "</span><span>Notion 보기</span></a>";
-    }
+  function renderScreens(project) {
+    var box = qs("[data-detail-screens]");
+    if (!box) return;
+    var screens = project.screens || [];
+    box.hidden = !screens.length;
+    box.innerHTML = screens
+      .map(function (sc) {
+        var alt = sc.alt[LANG] || sc.alt.ko;
+        return (
+          '<figure class="screen"><img src="' +
+          escapeHtml(sc.src) +
+          '" alt="' +
+          escapeHtml(alt) +
+          '" loading="lazy" /><figcaption>' +
+          escapeHtml(alt) +
+          "</figcaption></figure>"
+        );
+      })
+      .join("");
   }
 
   function init() {
@@ -208,11 +238,13 @@
       return;
     }
 
-    var title = project.name.ko || project.name.en || project.id;
+    var title = project.name[LANG] || project.name.ko || project.id;
     qs("[data-detail-title]").textContent = title;
-    qs("[data-detail-tagline]").textContent = project.tagline.ko || project.tagline.en || "";
+    qs("[data-detail-tagline]").textContent = project.tagline[LANG] || project.tagline.ko || "";
+    document.documentElement.lang = LANG;
     document.title = title + " | Yunje Lee";
     renderActions(project);
+    renderScreens(project);
 
     if (!project.readme) {
       body.innerHTML = "<p>등록된 README가 없습니다.</p>";
