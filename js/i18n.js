@@ -95,28 +95,28 @@ const I18N = {
           badge: "National R&D",
           bullets: [
             {
-              label: "차량 데이터 분석",
-              text: "GNSS·CAN 시계열 데이터 수집, 병합, 분석",
+              label: "LLM 피드백 파이프라인",
+              text: "현대자동차 남양연구소용 주행 피드백: CAN/GNSS 특징으로 강사 주행과의 유사도를 계산하고, 원본 데이터가 아닌 계산된 지표만 LLM에 전달. 주행 강사 검토·승인",
             },
             {
-              label: "임베디드 로깅",
-              text: "Jetson 기반 주행 데이터 BLF/MF4 로깅 시스템 구현",
+              label: "현장 데이터 로깅",
+              text: "한국타이어 실차 시험용 CAN/GNSS 로거(BLF/MF4) 개발. 차량 4대, 30일간 약 30,000km. 현장 장애 진단, 데이터 복구, 안정화 수정 배포",
             },
             {
-              label: "AI 파이프라인",
-              text: "센서 데이터 보간 및 SVM/CNN 입력 전처리 파이프라인 구축",
+              label: "임베디드 · AI 전처리",
+              text: "국책 블랙아이스 감지 과제: Jetson Nano 센서 로깅, 실시간 대시보드, 칼만 필터·보간 및 SVM/CNN 입력 전처리",
             },
           ],
         },
         {
           org: "공군",
-          role: "웹 개발 및 서버 운영",
-          period: "2023 - 2024",
+          role: "정보체계 운용 · 웹 개발",
+          period: "2023.04 - 2025.01",
           badge: null,
           bullets: [
-            { label: null, text: "공군 학습포털 유지보수 및 기능 개발" },
-            { label: null, text: "Spring + jQuery 기반 개발" },
-            { label: null, text: "Oracle DB 관리" },
+            { label: null, text: "교관 교육과정 예약 시스템: 교육 담당자와 요구사항 정의, 설계, 3인 팀 리드로 런칭" },
+            { label: null, text: "DB 스키마 공동 설계, 예약·관리자 승인 워크플로 구현" },
+            { label: null, text: "공군 전체가 쓰는 학습포털 유지보수(Spring MVC + jQuery), Oracle DB 운영 데이터 SQL 관리" },
           ],
         },
         {
@@ -136,6 +136,7 @@ const I18N = {
 
     projects: {
       title: "프로젝트",
+      otherTitle: "기타 프로젝트",
       subtitle: "아이디어에서 구현, 분석, 배포까지 직접 밀어붙인 작업들입니다.",
       filterAll: "전체",
       tagLabels: {
@@ -286,28 +287,28 @@ const I18N = {
           badge: "National R&D",
           bullets: [
             {
-              label: "Vehicle Data Analysis",
-              text: "Collected, merged, and analyzed GNSS/CAN time-series data",
+              label: "LLM Feedback Pipeline",
+              text: "Driving feedback for Hyundai Motor's Namyang R&D Center: scored similarity to instructor runs from CAN/GNSS features and passed only computed metrics, never raw data, to the LLM. Reviewed and approved by driving instructors",
             },
             {
-              label: "Embedded Logging",
-              text: "Built a Jetson-based BLF/MF4 driving-data logging system",
+              label: "Field Data Logging",
+              text: "Built a CAN/GNSS logger (BLF/MF4) for Hankook Tire road tests across 4 vehicles, about 30,000 km over 30 days; diagnosed field faults, recovered data, and shipped stability fixes",
             },
             {
-              label: "AI Pipeline",
-              text: "Built interpolation and SVM/CNN input preprocessing for sensor data",
+              label: "Embedded & AI Preprocessing",
+              text: "Government-funded black-ice detection: Jetson Nano sensor logging, a real-time dashboard, Kalman-filter and interpolation preprocessing for SVM/CNN inputs",
             },
           ],
         },
         {
           org: "Republic of Korea Air Force",
-          role: "Web Development & Server Operations",
-          period: "2023 - 2024",
+          role: "Information Systems Specialist",
+          period: "Apr 2023 - Jan 2025",
           badge: null,
           bullets: [
-            { label: null, text: "Maintained and extended an Air Force learning portal" },
-            { label: null, text: "Developed with Spring + jQuery" },
-            { label: null, text: "Managed an Oracle database" },
+            { label: null, text: "Instructor course booking system: defined requirements with training staff, designed it, and led a three-person team through launch" },
+            { label: null, text: "Co-designed the database schema and built booking and admin approval workflows" },
+            { label: null, text: "Maintained the Air Force-wide learning portal (Spring MVC + jQuery) and updated Oracle production data with SQL" },
           ],
         },
         {
@@ -327,6 +328,7 @@ const I18N = {
 
     projects: {
       title: "Projects",
+      otherTitle: "Other projects",
       subtitle: "Self-directed work pushed from idea to implementation, analysis, and release.",
       filterAll: "All",
       tagLabels: {

@@ -1434,3 +1434,36 @@ body.nav-open .nav-mobile {
     padding-right: 18px;
   }
 }
+
+/* Featured vs. minor projects */
+.projects-minor-title {
+  grid-column: 1 / -1;
+  margin: 28px 0 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted, inherit);
+  opacity: 0.75;
+}
+
+.project-card--minor {
+  min-height: 0;
+  padding: 22px 22px 20px;
+  background: transparent;
+}
+
+.project-card--minor::before {
+  opacity: 0;
+}
+
+.project-card--minor .project-name {
+  font-size: 1.1rem;
+}
+
+.project-card--minor .project-tagline,
+.project-card--minor .project-focus,
+.project-card--minor .project-highlights {
+  font-size: 0.9em;
+  opacity: 0.85;
+}

@@ -7,6 +7,123 @@
 
 const PROJECTS = [
   {
+    id: "job-dam",
+    featured: true,
+    name: { ko: "JOB-dam", en: "JOB-dam" },
+    status: { ko: "Kakao Impact · 6인 팀", en: "Kakao Impact · Team of 6" },
+    period: "2026.09 - 2026.12",
+    tagline: {
+      ko: "LLM 출력은 사용자 확인 후에만 저장하는 시니어 일자리 매칭 서비스 백엔드",
+      en: "Backend for a job-matching service for older adults that saves LLM output only after the user confirms it.",
+    },
+    focus: {
+      ko: [
+        { label: "문제", text: "시니어 일자리센터의 후보자 평가에 구조화된 프로필이 없음" },
+        { label: "구현", text: "서버 검증 → 후보 제시 → 사용자 확정 후 저장하는 LLM 흐름" },
+      ],
+      en: [
+        { label: "Problem", text: "The job center's candidate scoring lacked structured profiles" },
+        { label: "Build", text: "Server-validated LLM output shown as candidates, saved only on confirmation" },
+      ],
+    },
+    stack: ["NestJS", "TypeScript", "MySQL", "OpenAI", "Structured Outputs"],
+    tags: ["web", "ai"],
+    readme: "projects/job-dam.md",
+    links: {},
+    highlights: {
+      ko: [
+        "22개 테이블 MySQL 초기 스키마 설계, REST 엔드포인트 19개와 자동화 테스트 46개",
+        "구조화된 LLM 응답을 서버에서 검증하고, 사용자가 확정한 것만 DB에 저장",
+        "OpenAI 호출마다 사전 동의 요구",
+        "시니어 일자리센터 인터뷰로 평가 공백을 찾고 프로필 수집 흐름 구축",
+      ],
+      en: [
+        "Designed the initial 22-table MySQL schema; 19 REST endpoints with 46 automated tests",
+        "Validated structured LLM responses on the server and saved only user-confirmed results",
+        "Required consent before each OpenAI call",
+        "Interviewed job-center staff and built the structured profile collection workflow",
+      ],
+    },
+  },
+  {
+    id: "jarvis",
+    featured: true,
+    name: { ko: "JARVIS", en: "JARVIS" },
+    status: { ko: "개인 프로젝트 · 진행 중", en: "Solo prototype · In progress" },
+    period: "2026.04 - 현재",
+    tagline: {
+      ko: "직접 만든 에이전트 루프와 근거 기반 메모리를 가진 개인 음성 에이전트",
+      en: "A personal voice agent with a custom agent loop and evidence-backed memory.",
+    },
+    focus: {
+      ko: [
+        { label: "문제", text: "에이전트가 사용자가 말하지 않은 내용을 기억으로 저장하는 문제" },
+        { label: "구현", text: "사용자 발화 속 근거 인용이 있어야만 메모리 저장" },
+      ],
+      en: [
+        { label: "Problem", text: "Agents saving memories the user never actually said" },
+        { label: "Build", text: "Memories saved only with a supporting quote from the user's own words" },
+      ],
+    },
+    stack: ["Flutter", "TypeScript", "Gemini", "Tool Calling", "Agent Memory", "Voice"],
+    tags: ["app", "ai"],
+    readme: "projects/jarvis.md",
+    links: {},
+    highlights: {
+      ko: [
+        "자체 에이전트 루프와 recall_memory 도구 (검색 150ms 데드라인, 비용 한도)",
+        "통과 테스트 377개",
+        "메모리 저장 전 사용자 발화 속 근거 인용 필수",
+        "실기기·오토바이 헬멧에서 웨이크워드, 발화 종료 감지, 블루투스 오디오 검증",
+      ],
+      en: [
+        "Custom agent loop and recall_memory tool with a 150 ms search deadline and cost limits",
+        "Covered by 377 passing tests",
+        "Each proposed memory must include a supporting quote from the user",
+        "Verified wake word, end-of-speech, and Bluetooth audio on a phone and motorcycle helmet",
+      ],
+    },
+  },
+  {
+    id: "trip-ai",
+    featured: true,
+    name: { ko: "Trip AI", en: "Trip AI" },
+    status: { ko: "KAIST 창업 프로그램 · 2인 팀", en: "KAIST startup program · Team of 2" },
+    period: "2026.08 - 2026.12",
+    tagline: {
+      ko: "웹을 검색해 일정을 짜고, 서버가 현실 제약을 검증하는 여행 플래너 에이전트",
+      en: "A travel-planning agent that searches the web, drafts itineraries, and has the server check them against real constraints.",
+    },
+    focus: {
+      ko: [
+        { label: "문제", text: "LLM이 만든 일정이 영업시간·이동시간을 무시하는 문제" },
+        { label: "구현", text: "서버 검증 실패 시 한 번 수정 요청, LLM 비용 사전 예약 원장" },
+      ],
+      en: [
+        { label: "Problem", text: "LLM itineraries ignoring opening hours and travel times" },
+        { label: "Build", text: "Server validation with one revision request, plus a pre-reserved LLM cost ledger" },
+      ],
+    },
+    stack: ["Python", "Claude", "Tool Calling", "Web Search", "Clustering"],
+    tags: ["web", "ai"],
+    readme: "projects/trip-ai.md",
+    links: {},
+    highlights: {
+      ko: [
+        "영업시간, 이동시간, 식사 시간대를 서버가 검증하고 실패 시 한 번 수정 요청",
+        "LLM 예상 비용을 호출 전 예약하고 호출 후 정산하는 월 예산 원장",
+        "LLM 라벨링 속성 41개로 여행자 프로필 8종별 장소 순위, 근처 장소를 일별 동선으로 군집화",
+        "베타테스터 9명에게서 장소 평가 133건, 코멘트 60건 수집",
+      ],
+      en: [
+        "Server checks opening hours, travel times, and meal windows, then requests one revision on failure",
+        "Monthly budget ledger reserves estimated LLM costs before calls and settles afterward",
+        "Ranked places for 8 traveler profiles using 41 LLM-labeled attributes; clustered stops into daily routes",
+        "Collected 133 place ratings and 60 comments from 9 beta testers",
+      ],
+    },
+  },
+  {
     id: "hp-plus",
     name: {
       ko: "HP+ (Healing Place)",
@@ -240,6 +357,32 @@ const PROJECTS = [
         "Designed intro, combat, boss, and ending scene flow",
       ],
     },
+  },
+  {
+    id: "dangolo",
+    name: { ko: "Dangolo", en: "Dangolo" },
+    status: { ko: "출시 · 2026.04 - 06", en: "Shipped · Apr - Jun 2026" },
+    tagline: {
+      ko: "동네 가게 주문 서비스. 실제 주문 14건 처리",
+      en: "A local shop ordering service that handled 14 real orders.",
+    },
+    stack: [],
+    tags: ["web"],
+    links: {},
+    highlights: { ko: [], en: [] },
+  },
+  {
+    id: "bairo",
+    name: { ko: "Bairo", en: "Bairo" },
+    status: { ko: "App Store 출시", en: "Released on the App Store" },
+    tagline: {
+      ko: "오토바이 주행 기록 앱",
+      en: "A motorcycle ride-tracking app.",
+    },
+    stack: [],
+    tags: ["app"],
+    links: {},
+    highlights: { ko: [], en: [] },
   },
 ];
 

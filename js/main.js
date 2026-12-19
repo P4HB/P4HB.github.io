@@ -349,7 +349,12 @@
     var grid = qs("[data-projects-grid]");
     grid.innerHTML = "";
 
+    var minorHeaderAdded = false;
     PROJECTS.forEach(function (project, i) {
+      if (!project.featured && !minorHeaderAdded) {
+        minorHeaderAdded = true;
+        grid.appendChild(el("h3", { class: "projects-minor-title mono", text: copy.otherTitle }));
+      }
       var stackList = el("ul", { class: "project-stack" });
       (project.stack || []).forEach(function (tech) {
         stackList.appendChild(el("li", { class: "stack-chip", text: tech }));
@@ -399,7 +404,7 @@
       var card = el(
         "article",
         {
-          class: "project-card reveal",
+          class: "project-card reveal" + (project.featured ? " project-card--featured" : " project-card--minor"),
           style: "--delay:" + i * 80 + "ms",
           "data-project-card": "",
           "data-tags": (project.tags || []).join(","),
