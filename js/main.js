@@ -95,12 +95,21 @@
     line.appendChild(cursor());
     setActiveChip(null);
   }
+  function linesFor(entry) {
+    return (term.detailed && entry.detail) || entry.out;
+  }
+  function outClass(kind) {
+    return "term-" + kind + (kind === "sec" ? " term-gap" : "");
+  }
+  function outText(o) {
+    return o[0] === "sec" ? "  # " + o[1] : "  " + o[1];
+  }
   function printAll(ids) {
     ids.forEach(function (id, i) {
       var entry = TERMINAL[id];
       termLine("term-cmd" + (i ? " term-gap" : ""), "$ " + entry.cmd);
-      entry.out.forEach(function (o) {
-        termLine("term-" + o[0], "  " + o[1]);
+      linesFor(entry).forEach(function (o) {
+        termLine(outClass(o[0]), outText(o));
       });
     });
     idlePrompt();
@@ -128,10 +137,11 @@
       cur.remove();
       var n = 0;
       (function outLine() {
-        if (n < entry.out.length) {
-          var o = entry.out[n++];
-          termLine("term-" + o[0], "  " + o[1]);
-          term.timer = setTimeout(outLine, 180);
+        var lines = linesFor(entry);
+        if (n < lines.length) {
+          var o = lines[n++];
+          termLine(outClass(o[0]), outText(o));
+          term.timer = setTimeout(outLine, term.detailed ? 90 : 180);
           return;
         }
         term.timer = setTimeout(function () {
@@ -140,8 +150,9 @@
       })();
     })();
   }
-  function play(ids) {
+  function play(ids, detailed) {
     clearTimeout(term.timer);
+    term.detailed = !!detailed;
     term.body.innerHTML = "";
     if (reducedMotion()) {
       printAll(ids);
@@ -169,7 +180,7 @@
         text: TERMINAL[id].label || id,
       });
       b.addEventListener("click", function () {
-        play([id]);
+        play([id], true);
       });
       box.appendChild(b);
     }

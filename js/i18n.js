@@ -50,7 +50,7 @@ const I18N = {
         githubLabel: "GitHub",
         githubAria: "GitHub 프로필로 이동",
         emailLabel: "Email",
-        emailAria: "naldadev@gmail.com으로 이메일 보내기",
+        emailAria: "2003yunje@kaist.ac.kr으로 이메일 보내기",
       },
       scrollHint: "Projects below",
     },
@@ -91,7 +91,7 @@ const I18N = {
       subtitle: "최근 경험과 실제로 맡았던 역할 중심으로 정리했습니다.",
       items: [
         {
-          org: "쓰리세컨즈",
+          org: "3secondz",
           role: "Software Intern",
           period: "2025.12 - 2026 봄",
           badge: "National R&D",
@@ -244,7 +244,7 @@ const I18N = {
         githubLabel: "GitHub",
         githubAria: "Open GitHub profile",
         emailLabel: "Email",
-        emailAria: "Send an email to naldadev@gmail.com",
+        emailAria: "Send an email to 2003yunje@kaist.ac.kr",
       },
       scrollHint: "Projects below",
     },
@@ -285,7 +285,7 @@ const I18N = {
       subtitle: "Recent roles and what I actually handled.",
       items: [
         {
-          org: "Threeseconds",
+          org: "3secondz",
           role: "Software Intern",
           period: "Dec 2025 - Spring 2026",
           badge: "National R&D",
